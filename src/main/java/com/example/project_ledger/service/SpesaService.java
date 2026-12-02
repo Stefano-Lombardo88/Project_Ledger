@@ -1,5 +1,6 @@
 package com.example.project_ledger.service;
 
+import com.example.project_ledger.dto.ModificaSpesaRequest;
 import com.example.project_ledger.exception.SpesaNonTrovataException;
 import com.example.project_ledger.model.Spesa;
 import com.example.project_ledger.repository.SpesaRepository;
@@ -41,5 +42,13 @@ public class SpesaService {
     public Spesa getSpesaById(Long idSpesa) {
         return spesaRepository.findById(idSpesa)
                 .orElseThrow(() -> new SpesaNonTrovataException("Spesa con id " + idSpesa + " non trovata"));
+    }
+
+    public Spesa aggiornaSpesa(Long idSpesa, ModificaSpesaRequest spesaDto){
+        Spesa spesa = getSpesaById(idSpesa);
+        spesa.setData(spesaDto.data());
+        spesa.setDescrizione(spesaDto.descrizione());
+        spesa.setImporto(spesaDto.importo());
+        return spesaRepository.save(spesa);
     }
 }

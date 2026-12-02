@@ -1,5 +1,6 @@
 package com.example.project_ledger.controller;
 
+import com.example.project_ledger.dto.ModificaSpesaRequest;
 import com.example.project_ledger.dto.NuovaSpesaRequest;
 import com.example.project_ledger.model.Spesa;
 import com.example.project_ledger.service.SpesaService;
@@ -45,5 +46,11 @@ public class SpesaController {
     public ResponseEntity<Void> deleteSpesa(@PathVariable Long id) {
         spesaService.rimuoviSpesa(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/spese/{id}")
+    public ResponseEntity<Spesa> updateSpesa(@Valid @RequestBody ModificaSpesaRequest spesaDto, @PathVariable Long id) {
+        Spesa spesaAggiornata = spesaService.aggiornaSpesa(id, spesaDto);
+        return ResponseEntity.ok(spesaAggiornata);
     }
 }
